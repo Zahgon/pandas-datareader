@@ -32,7 +32,7 @@ class MarketReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "market"
+        pass
 
     def _get_params(self, symbols):
         # Market API does not take any parameters, returning empty dict

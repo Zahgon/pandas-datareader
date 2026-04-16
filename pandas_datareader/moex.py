@@ -60,19 +60,7 @@ class MoexReader(_DailyBaseReader):
     @property
     def url(self):
         """Return a list of API URLs per symbol"""
-
-        if not self.__markets_n_engines:
-            raise Exception(
-                "Accessing url property before invocation "
-                "of read() or _get_metadata() methods"
-            )
-
-        return [
-            self.__url_data.format(engine=engine, market=market, symbol=s)
-            for s in self.symbols
-            if s in self.__markets_n_engines
-            for market, engine in self.__markets_n_engines[s]
-        ]
+        pass
 
     def _get_params(self, start):
         """Return a dict for REST API GET request parameters"""

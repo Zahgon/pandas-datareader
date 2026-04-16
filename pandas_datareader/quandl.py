@@ -70,36 +70,11 @@ class QuandlReader(_DailyBaseReader):
     @property
     def url(self):
         """API URL"""
-        symbol = self.symbols if isinstance(self.symbols, str) else self.symbols[0]
-        mm = self._fullmatch(r"([A-Z0-9]+)(([/\.])([A-Z0-9_]+))?", symbol)
-        assert mm, "Symbol '%s' must conform to Quandl convention 'DB/SYM'" % symbol
-        datasetname = "WIKI"
-        if not mm.group(2):
-            # bare symbol:
-            datasetname = "WIKI"  # default; symbol stays itself
-        elif mm.group(3) == "/":
-            # --- normal Quandl DB/SYM convention:
-            symbol = mm.group(4)
-            datasetname = mm.group(1)
-        elif mm.group(3) == ".":
-            # secondary convention SYM.CountryCode:
-            symbol = mm.group(1)
-            datasetname = self._db_from_countrycode(mm.group(4))
-        params = {
-            "start_date": self.start.strftime("%Y-%m-%d"),
-            "end_date": self.end.strftime("%Y-%m-%d"),
-            "order": "asc",
-            "api_key": self.api_key,
-        }
-        paramstring = "&".join([f"{k}={v}" for k, v in params.items()])
-        url = "{url}{dataset}/{symbol}.csv?{params}"
-        return url.format(
-            url=self._BASE_URL, dataset=datasetname, symbol=symbol, params=paramstring
-        )
+        pass
 
     def _fullmatch(self, regex, string, flags=0):
         """Emulate python-3.4 re.fullmatch()."""
-        return re.match("(?:" + regex + r")\Z", string, flags=flags)
+        pass
 
     _COUNTRYCODE_TO_DATASET = dict(
         # https://www.quandl.com/data/EURONEXT-Euronext-Stock-Exchange
@@ -122,10 +97,7 @@ class QuandlReader(_DailyBaseReader):
     )
 
     def _db_from_countrycode(self, code):
-        assert code in self._COUNTRYCODE_TO_DATASET, (
-            "No Quandl dataset known for country code '%s'" % code
-        )
-        return self._COUNTRYCODE_TO_DATASET[code]
+        pass
 
     def _get_params(self, symbol):
         return {}

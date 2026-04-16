@@ -68,7 +68,7 @@ class TSPReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        return "https://secure.tsp.gov/components/CORS/getSharePricesRaw.html"
+        pass
 
     def read(self):
         """read one data from specified URL"""

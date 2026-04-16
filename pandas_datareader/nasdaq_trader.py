@@ -30,7 +30,7 @@ _ticker_cache = None
 
 
 def _bool_converter(item):
-    return item == "Y"
+    pass
 
 
 def _download_nasdaq_symbols(timeout):

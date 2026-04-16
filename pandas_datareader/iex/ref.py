@@ -32,7 +32,7 @@ class SymbolsReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "ref-data/symbols"
+        pass
 
     def _get_params(self, symbols):
         # Ref Data API does not take any parameters, returning empty dict

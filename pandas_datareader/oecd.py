@@ -12,13 +12,7 @@ class OECDReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        url = "https://stats.oecd.org/SDMX-JSON/data"
-
-        if not isinstance(self.symbols, str):
-            raise ValueError("data name must be string")
-
-        # API: https://data.oecd.org/api/sdmx-json-documentation/
-        return f"{url}/{self.symbols}/all/all"
+        pass
 
     def _read_lines(self, out):
         """read one data from specified URL"""

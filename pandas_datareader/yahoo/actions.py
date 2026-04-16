@@ -24,7 +24,7 @@ class YahooActionReader(YahooDailyReader):
 
     @property
     def get_actions(self):
-        return True
+        pass
 
 
 def _get_one_action(data):

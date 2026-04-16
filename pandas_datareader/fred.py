@@ -12,7 +12,7 @@ class FredReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        return "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        pass
 
     def read(self):
         """Read data

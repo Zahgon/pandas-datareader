@@ -74,8 +74,7 @@ class _BaseReader:
     @property
     def default_start_date(self):
         """Default start date for reader. Defaults to 5 years before current date"""
-        today = datetime.date.today()
-        return today - datetime.timedelta(days=365 * 5)
+        pass
 
     @property
     def url(self):

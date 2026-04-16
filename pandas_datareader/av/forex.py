@@ -60,11 +60,11 @@ class AVForexReader(AlphaVantage):
 
     @property
     def function(self):
-        return "CURRENCY_EXCHANGE_RATE"
+        pass
 
     @property
     def data_key(self):
-        return "Realtime Currency Exchange Rate"
+        pass
 
     @property
     def params(self):

@@ -48,11 +48,11 @@ class AVQuotesReader(AlphaVantage):
 
     @property
     def function(self):
-        return "BATCH_STOCK_QUOTES"
+        pass
 
     @property
     def data_key(self):
-        return "Stock Quotes"
+        pass
 
     @property
     def params(self):

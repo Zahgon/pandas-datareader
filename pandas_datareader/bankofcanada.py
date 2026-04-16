@@ -13,10 +13,7 @@ class BankOfCanadaReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        if not isinstance(self.symbols, str):
-            raise ValueError("data name must be string")
-
-        return f"{self._URL}/{self.symbols}/csv"
+        pass
 
     @property
     def params(self):

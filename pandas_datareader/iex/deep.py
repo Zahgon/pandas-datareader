@@ -52,8 +52,7 @@ class Deep(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        ss = "/" + self.sub if self.sub is not None else ""
-        return f"deep{ss}"
+        pass
 
     def _read_lines(self, out):
         """
@@ -90,70 +89,17 @@ class Deep(IEX):
     def _read_system_event(self, out):
         # Map the response code to a string output per the API docs.
         # Per: https://www.iextrading.com/developer/docs/#system-event-message
-        smap = {
-            "O": "Start of messages",
-            "S": "Start of system hours",
-            "R": "Start of regular market hours",
-            "M": "End of regular market hours",
-            "E": "End of system hours",
-            "C": "End of messages",
-        }
-        tid = out["systemEvent"]
-        out["eventResponse"] = smap[tid]
-
-        return self._convert_tstamp(out)
+        pass
 
     @staticmethod
     def _pass(out):
-        return out
+        pass
 
     def _read_trading_status(self, out):
         # Reference: https://www.iextrading.com/developer/docs/#trading-status
-        smap = {
-            "H": "Trading halted across all US equity markets",
-            "O": "Trading halt released into an Order Acceptance Period "
-            "(IEX-listed securities only)",
-            "P": "Trading paused and Order Acceptance Period on IEX "
-            "(IEX-listed securities only)",
-            "T": "Trading on IEX",
-        }
-        rmap = {
-            # Trading Halt Reasons
-            "T1": "Halt News Pending",
-            "IPO1": "IPO/New Issue Not Yet Trading",
-            "IPOD": "IPO/New Issue Deferred",
-            "MCB3": "Market-Wide Circuit Breaker Level 3 - Breached",
-            "NA": "Reason Not Available",
-            # Order Acceptance Period Reasons
-            "T2": "Halt News Dissemination",
-            "IPO2": "IPO/New Issue Order Acceptance Period",
-            "IPO3": "IPO Pre-Launch Period",
-            "MCB1": "Market-Wide Circuit Breaker Level 1 - Breached",
-            "MCB2": "Market-Wide Circuit Breaker Level 2 - Breached",
-        }
-        for ticker, data in out.items():
-            if data["status"] in smap:
-                data["statusText"] = smap[data["status"]]
-
-            if data["reason"] in rmap:
-                data["reasonText"] = rmap[data["reason"]]
-
-            out[ticker] = data
-
-        return self._convert_tstamp(out)
+        pass
 
     @staticmethod
     def _convert_tstamp(out):
         # Searches for top-level timestamp attributes or within dictionaries
-        if "timestamp" in out:
-            # Convert UNIX to datetime object
-            f = float(out["timestamp"])
-            out["timestamp"] = datetime.fromtimestamp(f / 1000)
-        else:
-            for ticker, data in out.items():
-                if "timestamp" in data:
-                    f = float(data["timestamp"])
-                    data["timestamp"] = datetime.fromtimestamp(f / 1000)
-                    out[ticker] = data
-
-        return out
+        pass

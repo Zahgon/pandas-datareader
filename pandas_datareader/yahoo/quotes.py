@@ -40,7 +40,7 @@ class YahooQuotesReader(_BaseReader):
 
     @property
     def url(self):
-        return "https://query1.finance.yahoo.com/v7/finance/quote"
+        pass
 
     def read(self):
         if isinstance(self.symbols, str):

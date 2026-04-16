@@ -109,11 +109,11 @@ class YahooDailyReader(_DailyBaseReader):
 
     @property
     def get_actions(self):
-        return self._get_actions
+        pass
 
     @property
     def url(self):
-        return "https://finance.yahoo.com/quote/{}/history"
+        pass
 
     # Test test_get_data_interval() crashed because of this issue, probably
     # whole yahoo part of package wasn't
@@ -201,14 +201,7 @@ class YahooDailyReader(_DailyBaseReader):
             if "SPLIT" in types:
 
                 def split_ratio(row):
-                    if float(row["Numerator"]) > 0:
-                        if ":" in row["Splitratio"]:
-                            n, m = row["Splitratio"].split(":")
-                            return float(m) / float(n)
-                        else:
-                            return eval(row["Splitratio"])
-                    else:
-                        return 1
+                    pass
 
                 splits = actions[actions.Type == "SPLIT"].copy()
                 splits["SplitRatio"] = splits.apply(split_ratio, axis=1)

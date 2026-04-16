@@ -30,12 +30,7 @@ def get_available_datasets(**kwargs):
 
 
 def _parse_date_famafrench(x):
-    x = x.strip()
-    try:
-        return dt.datetime.strptime(x, "%Y%m")
-    except Exception:
-        pass
-    return to_datetime(x)
+    pass
 
 
 class FamaFrenchReader(_BaseReader):
@@ -49,7 +44,7 @@ class FamaFrenchReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        return "".join([_URL, _URL_PREFIX, self.symbols, _URL_SUFFIX])
+        pass
 
     def _read_zipfile(self, url):
         raw = self._get_response(url).content

@@ -32,7 +32,7 @@ class TopsReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "tops"
+        pass
 
 
 class LastReader(IEX):
@@ -61,4 +61,4 @@ class LastReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "tops/last"
+        pass

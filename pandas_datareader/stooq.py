@@ -35,7 +35,7 @@ class StooqDailyReader(_DailyBaseReader):
     @property
     def url(self):
         """API URL"""
-        return "https://stooq.com/q/d/l/"
+        pass
 
     def _get_params(self, symbol, country="US"):
         symbol_parts = symbol.split(".")

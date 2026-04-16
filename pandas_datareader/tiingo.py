@@ -88,8 +88,7 @@ class TiingoIEXHistoricalReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        _url = "https://api.tiingo.com/iex/{ticker}/prices"
-        return _url.format(ticker=self._symbol)
+        pass
 
     @property
     def params(self):
@@ -191,8 +190,7 @@ class TiingoDailyReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        _url = "https://api.tiingo.com/tiingo/daily/{ticker}/prices"
-        return _url.format(ticker=self._symbol)
+        pass
 
     @property
     def params(self):
@@ -279,8 +277,7 @@ class TiingoMetaDataReader(TiingoDailyReader):
     @property
     def url(self):
         """API URL"""
-        _url = "https://api.tiingo.com/tiingo/daily/{ticker}"
-        return _url.format(ticker=self._symbol)
+        pass
 
     @property
     def params(self):

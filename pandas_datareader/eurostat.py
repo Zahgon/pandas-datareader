@@ -12,19 +12,12 @@ class EurostatReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        if not isinstance(self.symbols, str):
-            raise ValueError("data name must be string")
-
-        q = "{0}/data/{1}/?startperiod={2}&endperiod={3}"
-        return q.format(self._URL, self.symbols, self.start.year, self.end.year)
+        pass
 
     @property
     def dsd_url(self):
         """API DSD URL"""
-        if not isinstance(self.symbols, str):
-            raise ValueError("data name must be string")
-
-        return f"{self._URL}/datastructure/ESTAT/DSD_{self.symbols}"
+        pass
 
     def _read_one_data(self, url, params):
         resp_dsd = self._get_response(self.dsd_url)

@@ -90,7 +90,7 @@ def get_data_enigma(*args, **kwargs):
 
 
 def get_quote_av(*args, **kwargs):
-    return AVQuotesReader(*args, **kwargs).read()
+    pass
 
 
 def get_data_yahoo_actions(*args, **kwargs):
@@ -130,11 +130,11 @@ def get_iex_data_tiingo(*args, **kwargs):
 
 
 def get_quotes_tiingo(*args, **kwargs):
-    return TiingoQuoteReader(*args, **kwargs).read()
+    pass
 
 
 def get_exchange_rate_av(*args, **kwargs):
-    return AVForexReader(*args, **kwargs).read()
+    pass
 
 
 def get_sector_performance_av(*args, **kwargs):

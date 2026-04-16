@@ -28,7 +28,7 @@ class AVSectorPerformanceReader(AlphaVantage):
 
     @property
     def function(self):
-        return "SECTOR"
+        pass
 
     def _read_lines(self, out):
         if "Information" in out:

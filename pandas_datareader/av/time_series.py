@@ -67,32 +67,30 @@ class AVTimeSeriesReader(AlphaVantage):
 
     @property
     def default_start_date(self):
-        d_days = 3 if self.intraday else 365 * 20
-        return dt.datetime.today() - dt.timedelta(days=d_days)
+        pass
 
     @property
     def function(self):
-        return self._func
+        pass
 
     @property
     def intraday(self):
-        return True if self.function == "TIME_SERIES_INTRADAY" else False
+        pass
 
     @property
     def forex(self):
-        return True if self.function == "FX_DAILY" else False
+        pass
 
     @property
     def output_size(self):
         """Used to limit the size of the Alpha Vantage query when
         possible.
         """
-        delta = dt.datetime.now() - self.start
-        return "compact" if delta.days < 80 and not self.intraday else "full"
+        pass
 
     @property
     def data_key(self):
-        return self._FUNC_TO_DATA_KEY[self.function]
+        pass
 
     @property
     def params(self):

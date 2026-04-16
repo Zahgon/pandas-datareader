@@ -51,7 +51,7 @@ class AlphaVantage(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        return AV_BASE_URL
+        pass
 
     @property
     def params(self):

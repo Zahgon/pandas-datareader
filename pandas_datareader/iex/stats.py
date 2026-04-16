@@ -40,7 +40,7 @@ class DailySummaryReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "stats/historical/daily"
+        pass
 
     def _get_params(self, symbols):
         p = {}
@@ -87,7 +87,7 @@ class MonthlySummaryReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "stats/historical"
+        pass
 
     def _get_params(self, symbols):
         p = {}
@@ -149,7 +149,7 @@ class RecordsReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "stats/records"
+        pass
 
     def _get_params(self, symbols):
         # Record Stats API does not take any parameters, returning empty dict
@@ -190,7 +190,7 @@ class RecentReader(IEX):
     @property
     def service(self):
         """Service endpoint"""
-        return "stats/recent"
+        pass
 
     def _get_params(self, symbols):
         # Record Stats API does not take any parameters, returning empty dict

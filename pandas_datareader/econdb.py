@@ -68,12 +68,7 @@ class EcondbReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        if not isinstance(self.symbols, str):
-            raise ValueError("data name must be string")
-
-        return "{}?{}&format=json&page_size=500&expand=both".format(
-            self._URL, self.symbols
-        )
+        pass
 
     def read(self):
         """read one data from specified URL"""

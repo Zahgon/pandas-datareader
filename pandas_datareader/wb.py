@@ -604,8 +604,7 @@ class WorldBankReader(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        countries = ";".join(self.countries)
-        return WB_API_URL + "/countries/" + countries + "/indicators/"
+        pass
 
     @property
     def params(self):
@@ -748,7 +747,7 @@ class WorldBankReader(_BaseReader):
         data.source = [x["value"] for x in data.source]
 
         def encode_ascii(x):
-            return x.encode("ascii", "ignore")
+            pass
 
         data.sourceOrganization = data.sourceOrganization.apply(encode_ascii)
         # Clean topic field
@@ -760,7 +759,7 @@ class WorldBankReader(_BaseReader):
                 return ""
 
         def get_list_of_values(x):
-            return [get_value(y) for y in x]
+            pass
 
         data.topics = data.topics.apply(get_list_of_values)
         data.topics = data.topics.apply(lambda x: " ; ".join(x))

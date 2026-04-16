@@ -82,21 +82,17 @@ class IEXDailyReader(_DailyBaseReader):
 
     @property
     def default_start_date(self):
-        today = datetime.date.today()
-        return today - datetime.timedelta(days=365 * 15)
+        pass
 
     @property
     def url(self):
         """API URL"""
-        if self.sandbox is True:
-            return "https://sandbox.iexapis.com/stable/stock/market/batch"
-        else:
-            return "https://cloud.iexapis.com/stable/stock/market/batch"
+        pass
 
     @property
     def endpoint(self):
         """API endpoint"""
-        return "chart"
+        pass
 
     def _get_params(self, symbol):
         chart_range = self._range_string_from_date()

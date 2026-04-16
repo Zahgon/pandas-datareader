@@ -40,8 +40,7 @@ class IEX(_BaseReader):
     @property
     def url(self):
         """API URL"""
-        qstring = urlencode(self._get_params(self.symbols))
-        return f"https://api.iextrading.com/1.0/{self.service}?{qstring}"
+        pass
 
     def read(self):
         """Read data"""

@@ -54,11 +54,11 @@ class NaverDailyReader(_DailyBaseReader):
 
     @property
     def get_actions(self):
-        return self._get_actions
+        pass
 
     @property
     def url(self):
-        return "https://fchart.stock.naver.com/sise.nhn"
+        pass
 
     def _get_params(self, symbol):
         # NOTE: The server does not take start, end dates as inputs; it only
